@@ -10,6 +10,7 @@
 
    <!-- Bootstrap CSS -->
    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
 
 
    <title>Playoff Push</title>
@@ -20,63 +21,169 @@
 <body>
 
 
-   <header>
-       <div>
-           <h1>Playoff Push</h1>
-           <h2>The Race to the Championship</h2>
-       </div>
-   </header>
+ <nav class="navbar navbar-dark navbar-expand-sm fixed-top">
+  <div class="container">
+      <a class="navbar-brand" href="index.html">
+          <img src="data:image/png;base64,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" height="30" width="30" alt="JA Logo" />
+          Playoff Push
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#jagtrackNavbar">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="jagtrackNavbar">
+          <ul class="navbar-nav ml-auto">
+              <li class="nav-item active">
+                  <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="WaiverTargets.html">Waiver Targets</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="Matchups.html">Week 16 Matchups</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="standings.html">Standings</a>
+              </li>
+             
+          </ul>
+      </div>
+  </div>
+</nav>
 
 
-   <div>
-       <h2>My 4 Classes</h2>
-       <h3>Current Quarter</h3>
-       <p>Track all your classes, assignments, and deadlines in one place.</p>
+<header class="jumbotron jumbotron-fluid">
+  <div class="container">
+      <div class="row">
+          <div class="col text-center">
+              <h1>Playoff Push</h1>
+              <h2>Race to the Championship</h2>
+          </div>
+      </div>
+  </div>
+</header>
+
+
+
+   <div style="text-align: center;">
+       <h2>This Weeks Lineup</h2>
+
+        
+        <li class="facecards quarterback">Matthew Stafford(QB)</li>
+        <li class="facecards runningback">Bucky Irving(RB)</li>
+        <li class="facecards runningback">Derrick Henry(RB)</li>
+        <li class="facecards reciever">Puka Nacua(WR)</li>
+        <li class="facecards reciever">Ja'Marr Chase(WR)</li>
+        <li class="facecards tightend">George Kittle(TE)</li>
+        <li class="facecards reciever">Nico Collins(WR)</li>
+        <li class="facecards defense">Rams (D/ST)</li>
+        <li class="facecards kicker">Ka'imi Fairbairn(K)</li>
+        <br>
    </div>
 
+   <div>
+       <h2 style="text-align: center;">NFL Week 16</h2>
+   </div>
 
    <!-- This empty div is where you'll add your Bootstrap schedule in Exercise 2 -->
    <div id="schedule-section">
-       <!-- Your Bootstrap grid schedule will go here -->
+       <div class="container">
+   <div class="row row-content">
+       <div class="col-12 col-md-6 col-lg-3">
+        <div class="class-card">
+           <h4>Thursday Night</h4>
+           <h5>Rams vs Seahawks</h5>
+           <p>Kickoff: 6:15pm MST</p>
+           <a href="https://youtu.be/5zcvtNFVZmc?si=i9e8LaAVJWQcfQrC">NFL Preview →</a>
+       </div>
+    </div>
+       <div class="col-12 col-md-6 col-lg-3">
+        <div class="class-card">
+           <h4>Saturday</h4>
+           <h5>Eagles vs Commanders</h5>
+           <p>Kickoff: 3:00pm MST</p>
+           <a href="#" target="_blank">NFL Preview →</a>
+           <h5>Packers vs Bears</h5>
+           <p>Kickoff: 6:20pm MST</p>
+           <a href="https://youtu.be/bzzTnBDm2sk?si=Cpe3OWI0l0U-Fz8e" target="_blank">NFL Preview →</a>
+          </div>
+       </div>
+       <div class="col-12 col-md-6 col-lg-3">
+        <div class="class-card">
+           <h4>Sunday</h4>
+           <h5>Chargers vs Cowboys</h5>
+           <p>Kickoff: 11:00am MST</p>
+           <a href="https://youtu.be/lszG5ghVj9Q?si=VcOnuIgZtvR1Dawk" target="_blank">NFL Preview →</a>
+           <h5>Vikings vs Giants</h5>
+           <p>Kickoff: 11:00am MST</p>
+           <a href="#" target="_blank">NFL Preview →</a>
+           <h5>Bengals vs Dolphins</h5>
+           <p>Kickoff: 11:00am MST</p>
+           <a href="#" target="_blank">NFL Preview →</a>
+       </div>
+       </div>
+       <div class="col-12 col-md-6 col-lg-3">
+        <div class="class-card">
+           <h4>Monday</h4>
+           <h5>49ers vs Colts</h5>
+           <p>Kickoff: 6:15 MST</p>
+           <a href="#" target="_blank">NFL Preview →</a>
+       </div>
+       </div>
    </div>
+    </div>
+</div>
 
 
-   <div>
-       <h2>Study Resources</h2>
-       <h3>Your Success Tools</h3>
-       <p>Access helpful resources and study guides for all your subjects.</p>
+
+<div class="container">
+   <h3>Around the NFL</h3>
+   <div class="row">
+       <div class="col-12 col-md-4">
+           <h5>📚 Fantasy Reports</h5>
+           <ul>
+               <li><a href="https://www.espn.ph/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis" target="_blank">Fantasy Buzz</a></li>
+               <li><a href="https://www.nytimes.com/athletic/6817188/2025/11/18/fantasy-football-market-share-week-11-touches-targets-tet-adonai/" target="_blank">NY Times</a></li>
+               <li><a href="https://bleacherreport.com/fantasy-football">Bleacher Report</a></li>
+           </ul>
+       </div>
+       <div class="col-12 col-md-4">
+           <h5>🔧 Tools</h5>
+           <ul>
+               <li><a href="https://www.pff.com/" target="_blank">PFF homepage</a></li>
+               <li><a href="https://www.espn.com/fantasy/" target="_blank">ESPN Fantasy</a></li>
+               <li><a href="https://flockfantasy.com/" target="_blank">Flock Fantasy</a></li>
+           </ul>
+       </div>
+       <div class="col-12 col-md-4">
+           <h5>📖 League News</h5>
+           <ul>
+               <li><a href="https://fantasysixpack.net/2025-fantasy-football-week-15-injury-impact-report-patrick-mahomes-and-top-player-updates/" target="_blank">Injury Reports</a></li>
+               <li><a href="https://www.nfl.com/news/nfl-power-rankings-week-16-2025-nfl-season" target="_blank">NFL Power Rankings</a></li>
+               <li><a href="https://www.nytimes.com/athletic/6892216/2025/12/16/nfl-draft-2026-top-10-jets-giants-playoffs/">NY Times outlooks</a></li>
+           </ul>
+       </div>
    </div>
+</div>
 
 
-   <div>
-       <h2>Calendar & Deadlines</h2>
-       <h3>Stay On Track</h3>
-       <p>Never miss an assignment or test date again.</p>
-   </div>
+  
 
 
    <footer>
-       <div>
-           <h5>Quick Links</h5>
-           <ul>
-               <li><a href="#">Home</a></li>
-               <li><a href="#">My Classes</a></li>
-               <li><a href="#">Resources</a></li>
-               <li><a href="#">Contact</a></li>
-           </ul>
+   <div class="container">
+       <div class="row">
+           <div class="col-4 col-sm-2 offset-1">
+               <h5>Quick Links</h5>
+               <ul class="list-unstyled">
+                   <li><a href="index.html">Home</a></li>
+                   
+               </ul>
+           </div>
+           
        </div>
-       <div>
-           <h5>Connect</h5>
-           <a href="#">Canvas Portal</a>
-           <a href="#">Email Teacher</a>
-           <a href="#">Study Groups</a>
-           <a href="#">Help Center</a>
-       </div>
-       <div>
-           Jefferson Academy Secondary<br />
-           Email: <strong>YOUR_EMAIL_HERE@jajags.com</strong> (Replace with your actual email!)
-       </div>
-   </footer>
+   </div>
+</footer>
+
         <!-- jQuery must come first, then Popper.js, then the Bootstrap JavaScript plugins.-->
         <script src="node_modules/jquery/dist/jquery.slim.min.js"></script>
         <script src="node_modules/popper.js/dist/umd/popper.min.js"></script>
